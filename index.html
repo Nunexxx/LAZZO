@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAZZO</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      color: #2c2c2c;
+      scroll-behavior: smooth;
+    }
+
+    /* ======== HEADER ======== */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(248, 246, 243, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #d4af37;
+    }
+    .menu-btn {
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      background: none;
+      border-radius: 25px;
+      padding: 0.5rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .menu-btn:hover {
+      background: #d4af37;
+      color: white;
+    }
+
+    /* ======== HERO SECTION ======== */
+    .hero-section {
+      min-height: 100vh;
+      background: url('lazzo.jpg') no-repeat center center/cover; /* 👉 coloque aqui o caminho da sua imagem */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      color: white;
+      position: relative;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4); /* escurece a imagem pra destacar o texto */
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .store-name {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+    }
+    .store-tagline {
+      font-size: 1.3rem;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      background: linear-gradient(45deg, #d4af37, #f4d03f);
+      color: white;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+      transition: 0.3s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    /* ======== PRODUTOS ======== */
+    .products-section {
+      background: #fff;
+      padding: 5rem 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      color: #2c2c2c;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      margin-bottom: 4rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+    .product-image img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .product-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .product-description {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .product-price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+    .buy-button {
+      background: linear-gradient(45deg, #2c2c2c, #4a4a4a);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .buy-button:hover {
+      background: linear-gradient(45deg, #d4af37, #f4d03f);
+      transform: translateY(-2px);
+    }
+
+    /* ======== FOOTER ======== */
+    .footer {
+      background: #1a1a1a;
+      color: #ccc;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">LAZZO</div>
+    <button class="menu-btn">MENU</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="store-name">LAZZO</h1>
+      <p class="store-tagline">Leve, moderna. Feita pra você</p>
+      <a href="#produtos" class="hero-cta">Descobrir Coleção</a>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="products-section" id="produtos">
+    <div class="container">
+      <h2 class="section-title">Coleção Premium</h2>
+      <p class="section-subtitle">Peças exclusivas selecionadas especialmente para você</p>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="mochila.png" alt="Bolsa Clássica"> <!-- 👉 troque o caminho da imagem -->
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Mochila Clássica de Couro</h3>
+            <p class="product-description">Elegante bolsa em couro legítimo, perfeita para uso diário.</p>
+            <div class="product-price">R$ 89,90</div>
+            <button class="buy-button">COMPRAR AGORA</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="estojo.jpg" alt="Estojo"> <!-- 👉 troque o caminho da imagem -->
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Estojo</h3>
+            <p class="product-description">Estojo feito de material sustentavel, ideal para a escola.</p>
+            <div class="product-price">R$ 14,90</div>
+            <button class="buy-button">COMPRAR AGORA</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="bolsa.jpg" alt="Carteira Premium"> <!-- 👉 troque o caminho da imagem -->
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Bolsa</h3>
+            <p class="product-description">Compacta e elegante, com acabamento de luxo, mas com foco em sustentabilidade</p>
+            <div class="product-price">R$59,90</div>
+            <button class="buy-button">COMPRAR AGORA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">LAZZO</div>
+    <p>© 2025 LAZZO — @lazzooficial</p>
+    <p>Lazzo é mais do que uma marca — é um estilo de vida.
+Aqui, design e sustentabilidade caminham lado a lado para criar mochilas, bolsas e acessórios que acompanham o seu ritmo sem deixar de lado o planeta.
+Cada peça é feita com materiais de qualidade e processos conscientes, unindo durabilidade, beleza e propósito.
+
+Com um toque moderno e minimalista, a Lazzo traz produtos pensados para quem valoriza conforto, autenticidade e responsabilidade ambiental.
+
+✨ Lazzo — leve, moderna, feita pra você.</p>
+  </footer>
+
+</body>
+</html>
